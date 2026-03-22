@@ -1,0 +1,59 @@
+# 全局配置
+mode: realtime  # 运行模式：realtime 或 batch
+kafka_brokers: localhost:9092
+kafka_topic: finance_data
+kafka_group_id: finance_data_processor
+
+# 数据库配置
+mysql_host: localhost
+mysql_port: 3306
+mysql_user: finance_user
+mysql_password: finance_password
+mysql_database: finance_db
+
+# 客户特定配置
+clients:
+  client1:
+    name: "客户1"
+    processor_type: "default"
+    required_fields:
+      - transaction_id
+      - amount
+      - timestamp
+    data_rules:
+      - field: amount
+        type: numeric
+        min: 0
+      - field: timestamp
+        type: datetime
+    output_table: "client1_transactions"
+    
+  client2:
+    name: "客户2"
+    processor_type: "custom"
+    required_fields:
+      - order_id
+      - price
+      - created_at
+    data_rules:
+      - field: price
+        type: numeric
+        min: 0
+      - field: created_at
+        type: datetime
+    output_table: "client2_orders"
+    
+  client3:
+    name: "客户3"
+    processor_type: "default"
+    required_fields:
+      - trade_id
+      - volume
+      - trade_time
+    data_rules:
+      - field: volume
+        type: numeric
+        min: 0
+      - field: trade_time
+        type: datetime
+    output_table: "client3_trades" 

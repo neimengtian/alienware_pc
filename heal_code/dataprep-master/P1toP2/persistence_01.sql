@@ -1,0 +1,1800 @@
+/*
+Navicat MySQL Data Transfer
+
+Source Server         : 192.168.1.100
+Source Server Version : 50718
+Source Host           : 192.168.1.100:3306
+Source Database       : persistence
+
+Target Server Type    : MYSQL
+Target Server Version : 50718
+File Encoding         : 65001
+
+Date: 2019-08-06 17:40:21
+*/
+
+SET FOREIGN_KEY_CHECKS=0;
+CREATE DATABASE IF NOT EXISTS `persistence` /*!40100 DEFAULT CHARACTER SET utf8 */;
+USE `persistence`;
+-- ----------------------------
+-- Table structure for `APP_LAB_ANT_SCR`
+-- ----------------------------
+DROP TABLE IF EXISTS `APP_LAB_ANT_SCR`;
+CREATE TABLE `APP_LAB_ANT_SCR` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `RESULT` varchar(512) DEFAULT NULL COMMENT '抗筛阳性结果',
+  `RESULT_I` varchar(512) DEFAULT NULL COMMENT 'I',
+  `RESULT_II` varchar(512) DEFAULT NULL COMMENT 'II',
+  `RESULT_III` varchar(512) DEFAULT NULL COMMENT 'III',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE,
+  KEY `IDX_REPORT_NO` (`REPORT_NO`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验抗筛阳性';
+
+-- ----------------------------
+-- Records of APP_LAB_ANT_SCR
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `APP_LAB_BCM`
+-- ----------------------------
+DROP TABLE IF EXISTS `APP_LAB_BCM`;
+CREATE TABLE `APP_LAB_BCM` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `LAB_ALB` varchar(128) DEFAULT NULL COMMENT '白蛋白',
+  `LAB_TP` varchar(128) DEFAULT NULL COMMENT '总蛋白',
+  `LAB_GLU` varchar(128) DEFAULT NULL COMMENT '血清葡萄糖/血糖',
+  `LAB_AST` varchar(128) DEFAULT NULL COMMENT '血清天冬氨酸氨基转移酶',
+  `LAB_CK_MB` varchar(128) DEFAULT NULL COMMENT '血清肌酸激酶同工酶',
+  `LAB_K` varchar(128) DEFAULT NULL COMMENT '血钾',
+  `LAB_TBIL` varchar(128) DEFAULT NULL COMMENT '总胆红素',
+  `LAB_DBIL` varchar(128) DEFAULT NULL COMMENT '直接胆红素',
+  `LAB_CR` varchar(128) DEFAULT NULL COMMENT '肌酐',
+  `LAB_ALT` varchar(128) DEFAULT NULL COMMENT '丙氨酸氨基转移酶',
+  `LAB_LDH` varchar(128) DEFAULT NULL COMMENT '乳酸脱氢酶',
+  `LAB_CL` varchar(128) DEFAULT NULL COMMENT '氯化物',
+  `LAB_CA` varchar(128) DEFAULT NULL COMMENT '血钙',
+  `LAB_UREA` varchar(128) DEFAULT NULL COMMENT '血清尿素',
+  `LAB_BUN` varchar(128) DEFAULT NULL COMMENT '尿素氮',
+  `LAB_TCO2` varchar(128) DEFAULT NULL COMMENT '血二氧化碳总量',
+  `LAB_CO2CP` varchar(128) DEFAULT NULL COMMENT 'CO2结合力',
+  `LAB_TCH` varchar(128) DEFAULT NULL COMMENT '总胆固醇',
+  `LAB_GGT` varchar(128) DEFAULT NULL COMMENT 'γ-谷氨酰基转移酶',
+  `LAB_ALP` varchar(128) DEFAULT NULL COMMENT '碱性磷酸酶',
+  `LAB_GLO` varchar(128) DEFAULT NULL COMMENT '球蛋白',
+  `LAB_TG` varchar(128) DEFAULT NULL COMMENT '甘油三酯',
+  `LAB_HDL_C` varchar(128) DEFAULT NULL COMMENT '高密度脂蛋白',
+  `LAB_LDL_C` varchar(128) DEFAULT NULL COMMENT '低密度脂蛋白',
+  `LAB_CK` varchar(128) DEFAULT NULL COMMENT '肌酸激酶',
+  `LAB_HBDH` varchar(128) DEFAULT NULL COMMENT 'α-羟丁酸酶',
+  `LAB_TBA` varchar(128) DEFAULT NULL COMMENT '总胆汁酸',
+  `LAB_IGG` varchar(128) DEFAULT NULL COMMENT 'IgG',
+  `LAB_IGA` varchar(128) DEFAULT NULL COMMENT 'IgA',
+  `LAB_C3` varchar(128) DEFAULT NULL COMMENT '补体3',
+  `LAB_C4` varchar(128) DEFAULT NULL COMMENT '补体4',
+  `LAB_CRP` varchar(128) DEFAULT NULL COMMENT 'C-反应蛋白',
+  `LAB_IP` varchar(128) DEFAULT NULL COMMENT '无机磷',
+  `LAB_HCY` varchar(128) DEFAULT NULL COMMENT '同型半胱氨酸',
+  `LAB_UA` varchar(128) DEFAULT NULL COMMENT '血清尿酸',
+  `LAB_APOA1` varchar(128) DEFAULT NULL COMMENT '载脂蛋白A1',
+  `LAB_APOB` varchar(128) DEFAULT NULL COMMENT '载脂蛋白B',
+  `LAB_NA` varchar(128) DEFAULT NULL COMMENT '钠',
+  `LAB_SOD` varchar(128) DEFAULT NULL COMMENT '超氧化物歧化酶',
+  `LAB_LP_A` varchar(128) DEFAULT NULL COMMENT '血清脂蛋白（a）',
+  `LAB_GSP` varchar(128) DEFAULT NULL COMMENT '糖化血清蛋白',
+  `LAB_FCA2` varchar(128) DEFAULT NULL COMMENT '游离钙',
+  `LAB_CYC` varchar(128) DEFAULT NULL COMMENT '血清胱抑素测定',
+  `LAB_TSA` varchar(128) DEFAULT NULL COMMENT '血清唾液酸',
+  `LAB_MG` varchar(128) DEFAULT NULL COMMENT '镁',
+  `LAB_UIBC` varchar(128) DEFAULT NULL COMMENT '不饱和铁结合力',
+  `LAB_TIBC` varchar(128) DEFAULT NULL COMMENT '总铁结合力',
+  `LAB_APOA2` varchar(128) DEFAULT NULL COMMENT '载脂蛋白AⅡ',
+  `LAB_APOC3` varchar(128) DEFAULT NULL COMMENT '载脂蛋白C3',
+  `LAB_APOC2` varchar(128) DEFAULT NULL COMMENT '载脂蛋白C2',
+  `LAB_APOE` varchar(128) DEFAULT NULL COMMENT '载脂蛋白E',
+  `LAB_P` varchar(128) DEFAULT NULL COMMENT '磷脂',
+  `LAB_FE` varchar(128) DEFAULT NULL COMMENT '铁',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_REPORT_NO` (`REPORT_NO`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验生化指标';
+
+-- ----------------------------
+-- Records of APP_LAB_BCM
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `APP_LAB_BLD_COAGULATION`
+-- ----------------------------
+DROP TABLE IF EXISTS `APP_LAB_BLD_COAGULATION`;
+CREATE TABLE `APP_LAB_BLD_COAGULATION` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `LAB_PT` varchar(128) DEFAULT NULL COMMENT '凝血酶原时间',
+  `LAB_APTT` varchar(128) DEFAULT NULL COMMENT '活化部分凝血活酶时间',
+  `LAB_PTA` varchar(128) DEFAULT NULL COMMENT '凝血酶原活动度',
+  `LAB_INR` varchar(128) DEFAULT NULL COMMENT '国际标准化比值',
+  `LAB_FBG` varchar(128) DEFAULT NULL COMMENT '纤维蛋白原',
+  `LAB_D_DIMER` varchar(128) DEFAULT NULL COMMENT 'D_二聚体',
+  `LAB_PC` varchar(128) DEFAULT NULL COMMENT '蛋白C',
+  `LAB_PS` varchar(128) DEFAULT NULL COMMENT '蛋白S',
+  `LAB_ATIII` varchar(128) DEFAULT NULL COMMENT '抗凝血酶Ⅲ',
+  `LAB_TM` varchar(128) DEFAULT NULL COMMENT '血栓调节蛋白',
+  `LAB_TPA` varchar(128) DEFAULT NULL COMMENT '组织纤溶酶原激活物',
+  `LAB_PAI1` varchar(128) DEFAULT NULL COMMENT '纤溶酶原激活物抑制物',
+  `LAB_TT` varchar(128) DEFAULT NULL COMMENT '凝血酶时间',
+  `LAB_BPC` varchar(128) DEFAULT NULL COMMENT '血小板计数',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_REPORT_NO` (`REPORT_NO`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验凝血功能';
+
+-- ----------------------------
+-- Records of APP_LAB_BLD_COAGULATION
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `APP_LAB_BLD_ROUTINE`
+-- ----------------------------
+DROP TABLE IF EXISTS `APP_LAB_BLD_ROUTINE`;
+CREATE TABLE `APP_LAB_BLD_ROUTINE` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `LAB_WBC` varchar(128) DEFAULT NULL COMMENT '白细胞计数',
+  `LAB_PLT` varchar(128) DEFAULT NULL COMMENT '血小板计数',
+  `LAB_L` varchar(128) DEFAULT NULL COMMENT '淋巴细胞',
+  `LAB_RBC` varchar(128) DEFAULT NULL COMMENT '红细胞计数',
+  `LAB_HB` varchar(128) DEFAULT NULL COMMENT '血红蛋白测定',
+  `LAB_HCT` varchar(128) DEFAULT NULL COMMENT '红细胞压积',
+  `LAB_MCV` varchar(128) DEFAULT NULL COMMENT '平均红细胞体积',
+  `LAB_MCHC` varchar(128) DEFAULT NULL COMMENT '平均红细胞血红蛋白浓度',
+  `LAB_MCH` varchar(128) DEFAULT NULL COMMENT '平均红细胞血红蛋白含量',
+  `LAB_PDW` varchar(128) DEFAULT NULL COMMENT '血小板体积分布宽度',
+  `LAB_N` varchar(128) DEFAULT NULL COMMENT '中性粒细胞计数',
+  `LAB_M` varchar(128) DEFAULT NULL COMMENT '单核细胞计数',
+  `LAB_MPV` varchar(128) DEFAULT NULL COMMENT '平均血小板体积',
+  `LAB_RET` varchar(128) DEFAULT NULL COMMENT '网织红细胞',
+  `LAB_EO` varchar(128) DEFAULT NULL COMMENT '嗜酸性粒细胞',
+  `LAB_BA` varchar(128) DEFAULT NULL COMMENT '嗜碱性粒细胞',
+  `LAB_EOS` varchar(128) DEFAULT NULL COMMENT '嗜酸性粒细胞直接计数',
+  `LAB_RWD` varchar(128) DEFAULT NULL COMMENT '红细胞体积分布宽度测定',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_REPORT_NO` (`REPORT_NO`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验血常规';
+
+-- ----------------------------
+-- Records of APP_LAB_BLD_ROUTINE
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `APP_LAB_BLD_TYPE`
+-- ----------------------------
+DROP TABLE IF EXISTS `APP_LAB_BLD_TYPE`;
+CREATE TABLE `APP_LAB_BLD_TYPE` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `BLD_GROUP_CODE` varchar(128) DEFAULT NULL COMMENT '血型',
+  `BLD_GROUP_NAME` varchar(128) DEFAULT NULL COMMENT '血型名称',
+  `RH_D` varchar(128) DEFAULT NULL COMMENT 'RH血型D抗原',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_REPORT_NO` (`REPORT_NO`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验血型';
+
+-- ----------------------------
+-- Records of APP_LAB_BLD_TYPE
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `APP_LAB_DIR_ANT`
+-- ----------------------------
+DROP TABLE IF EXISTS `APP_LAB_DIR_ANT`;
+CREATE TABLE `APP_LAB_DIR_ANT` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `RESULT` varchar(128) DEFAULT NULL COMMENT '直抗阳性结果',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_REPORT_NO` (`REPORT_NO`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验直抗阳性';
+
+-- ----------------------------
+-- Records of APP_LAB_DIR_ANT
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `APP_LAB_FLESH`
+-- ----------------------------
+DROP TABLE IF EXISTS `APP_LAB_FLESH`;
+CREATE TABLE `APP_LAB_FLESH` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `LAB_PH` varchar(128) DEFAULT NULL COMMENT '酸碱度测定',
+  `LAB_PACO2` varchar(128) DEFAULT NULL COMMENT '二氧化碳分压测定/动脉血二氧化碳分压',
+  `LAB_BE` varchar(128) DEFAULT NULL COMMENT '剩余碱测定/缓冲碱',
+  `LAB_PAO2` varchar(128) DEFAULT NULL COMMENT '氧分压测定/动脉血氧分压',
+  `LAB_HCO3` varchar(128) DEFAULT NULL COMMENT '实际碳酸氢根测定/碳酸氢',
+  `LAB_SAO2` varchar(128) DEFAULT NULL COMMENT '氧饱和度测定/动脉血氧饱和度',
+  `LAB_PVO2` varchar(128) DEFAULT NULL COMMENT '混合静脉血氧分压',
+  `LAB_CAO2` varchar(128) DEFAULT NULL COMMENT '动脉血氧含量',
+  `LAB_PAO2_DIFF` varchar(128) DEFAULT NULL COMMENT '肺泡-动脉血氧分压差P(A-a)O2',
+  `LAB_TCO2` varchar(128) DEFAULT NULL COMMENT '血浆CO2含量',
+  `LAB_CO2CP` varchar(128) DEFAULT NULL COMMENT '二氧化碳结合力',
+  `LAB_CTHB` varchar(128) DEFAULT NULL COMMENT '总血红蛋白含量',
+  `LAB_HBO2` varchar(128) DEFAULT NULL COMMENT '氧合血红蛋白',
+  `LAB_COHB` varchar(128) DEFAULT NULL COMMENT '碳氧血红蛋白',
+  `LAB_HHB` varchar(128) DEFAULT NULL COMMENT '还原血红蛋白',
+  `LAB_P50` varchar(128) DEFAULT NULL COMMENT '半饱和氧分压',
+  `LAB_MHB` varchar(128) DEFAULT NULL COMMENT '高铁血红蛋白',
+  `LAB_BEECF` varchar(128) DEFAULT NULL COMMENT '组织外液剩余碱',
+  `LAB_FO2HB` varchar(128) DEFAULT NULL COMMENT '氧合血红蛋白分数',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_REPORT_NO` (`REPORT_NO`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验血气';
+
+-- ----------------------------
+-- Records of APP_LAB_FLESH
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `APP_LAB_TUM_MARK`
+-- ----------------------------
+DROP TABLE IF EXISTS `APP_LAB_TUM_MARK`;
+CREATE TABLE `APP_LAB_TUM_MARK` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `LAB_CEA` varchar(128) DEFAULT NULL COMMENT '癌胚抗原',
+  `LAB_AFP` varchar(128) DEFAULT NULL COMMENT '甲胎蛋白',
+  `LAB_HCG` varchar(128) DEFAULT NULL COMMENT 'HCG',
+  `LAB_CA_125` varchar(128) DEFAULT NULL COMMENT 'CA_125',
+  `LAB_CA19_9` varchar(128) DEFAULT NULL COMMENT 'CA19_9',
+  `LAB_CA15_3` varchar(128) DEFAULT NULL COMMENT 'CA 15-3',
+  `LAB_CYFRA21_1` varchar(128) DEFAULT NULL COMMENT 'CYFRA21-1',
+  `LAB_SCC` varchar(128) DEFAULT NULL COMMENT 'SCC',
+  `LAB_SF` varchar(128) DEFAULT NULL COMMENT '血清铁蛋白',
+  `LAB_CA_724` varchar(128) DEFAULT NULL COMMENT 'CA-724',
+  `LAB_NSE` varchar(128) DEFAULT NULL COMMENT 'NSE',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_REPORT_NO` (`REPORT_NO`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验肿瘤标识物';
+
+-- ----------------------------
+-- Records of APP_LAB_TUM_MARK
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `APP_LAB_URI_ROUTINE`
+-- ----------------------------
+DROP TABLE IF EXISTS `APP_LAB_URI_ROUTINE`;
+CREATE TABLE `APP_LAB_URI_ROUTINE` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `LAB_HB` varchar(128) DEFAULT NULL COMMENT '血红蛋白',
+  `LAB_WBC` varchar(128) DEFAULT NULL COMMENT '白细胞',
+  `LAB_RBC` varchar(128) DEFAULT NULL COMMENT '红细胞',
+  `LAB_URO` varchar(128) DEFAULT NULL COMMENT '尿胆原',
+  `LAB_BIL` varchar(128) DEFAULT NULL COMMENT '尿胆红素',
+  `LAB_COL` varchar(128) DEFAULT NULL COMMENT '尿液颜色',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_REPORT_NO` (`REPORT_NO`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验尿常规';
+
+-- ----------------------------
+-- Records of APP_LAB_URI_ROUTINE
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `DICT_BLD_TYPE`
+-- ----------------------------
+DROP TABLE IF EXISTS `DICT_BLD_TYPE`;
+CREATE TABLE `DICT_BLD_TYPE` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BLD_TYPE_CODE` varchar(128) DEFAULT NULL COMMENT '血液成分编码',
+  `BLD_TYPE_NAME` varchar(128) DEFAULT NULL COMMENT '血液成分名称',
+  `BLD_TYPES_CODE` varchar(128) DEFAULT NULL COMMENT '血液制品编码',
+  `BLD_TYPES_NAME` varchar(128) DEFAULT NULL COMMENT '血液制品名称',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`ID`) USING BTREE,
+  KEY `IDX_UPDATE_TIME` (`UPDATE_TIME`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='血液类型字典表';
+
+-- ----------------------------
+-- Records of DICT_BLD_TYPE
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `DICT_DANYU_BLD_TYPE`
+-- ----------------------------
+DROP TABLE IF EXISTS `DICT_DANYU_BLD_TYPE`;
+CREATE TABLE `DICT_DANYU_BLD_TYPE` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `SHOW_NAME` varchar(32) DEFAULT NULL,
+  `BLD_INUSE` varchar(32) DEFAULT NULL,
+  `BLD_TYPE_NAME` varchar(32) DEFAULT NULL,
+  `BLD_TYPE_CODE` varchar(32) DEFAULT NULL,
+  `BLD_TYPES_NAME` varchar(32) DEFAULT NULL,
+  `BLD_TYPES_CODE` varchar(32) DEFAULT NULL,
+  `NUM` int(11) DEFAULT '9999',
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Records of DICT_DANYU_BLD_TYPE
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `DICT_DEPT`
+-- ----------------------------
+DROP TABLE IF EXISTS `DICT_DEPT`;
+CREATE TABLE `DICT_DEPT` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `DEPT_CODE` varchar(128) DEFAULT NULL COMMENT '科室编号',
+  `DEPT_NAME` varchar(128) DEFAULT NULL COMMENT '科室名称',
+  `PID` bigint(20) DEFAULT NULL COMMENT '父节点id',
+  `LEVEL` int(11) DEFAULT NULL COMMENT '级别',
+  `IS_LEAF` int(11) DEFAULT NULL COMMENT '是否为叶子节点',
+  `IS_DELETE` int(11) DEFAULT NULL COMMENT '是否删除，1是0否',
+  `SHOW_TYPE` int(11) DEFAULT NULL COMMENT '展示类型，1是0否',
+  `IS_COUNT` int(11) DEFAULT NULL COMMENT 'dp是否需要统计:1是0否',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`ID`) USING BTREE,
+  KEY `IDX_UPDATE_TIME` (`UPDATE_TIME`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='科室字典表';
+
+-- ----------------------------
+-- Records of DICT_DEPT
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `DICT_DOCTOR`
+-- ----------------------------
+DROP TABLE IF EXISTS `DICT_DOCTOR`;
+CREATE TABLE `DICT_DOCTOR` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `DOCT_ID` varchar(128) DEFAULT NULL COMMENT '医生ID',
+  `DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '医生姓名',
+  `DOCT_DEPT_CODE` varchar(128) DEFAULT NULL COMMENT '医生所属科室编码',
+  `DOCT_DEPT_NAME` varchar(128) DEFAULT NULL COMMENT '医生所属科室名称',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`ID`) USING BTREE,
+  KEY `IDX_UPDATE_TIME` (`UPDATE_TIME`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='医生字典表';
+
+-- ----------------------------
+-- Records of DICT_DOCTOR
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_ADVERSE_EVENT`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_ADVERSE_EVENT`;
+CREATE TABLE `GLB_ADVERSE_EVENT` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `EVENT_NO` varchar(128) DEFAULT NULL COMMENT '事件编号',
+  `ITEM_CODE` varchar(128) DEFAULT NULL COMMENT '记录代码（key）',
+  `ITEM_VALUE` varchar(128) DEFAULT NULL COMMENT '记录结果（value）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='不良事件';
+
+-- ----------------------------
+-- Records of GLB_ADVERSE_EVENT
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_ANES_EVENT`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_ANES_EVENT`;
+CREATE TABLE `GLB_ANES_EVENT` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '就诊次数',
+  `OP_RECORD_NO` varchar(128) DEFAULT NULL COMMENT '手术记录编号',
+  `ITEM_CLASS` varchar(128) DEFAULT NULL COMMENT '事件类型',
+  `ITEM_NAME` varchar(128) DEFAULT NULL COMMENT '项目名称',
+  `DOSAGE` varchar(128) DEFAULT NULL COMMENT '剂量',
+  `DOSAGE_UNITS` varchar(128) DEFAULT NULL COMMENT '剂量单位',
+  `START_TIME` datetime DEFAULT NULL COMMENT '开始时间',
+  `END_TIME` datetime DEFAULT NULL COMMENT '结束时间',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='麻醉事件';
+
+-- ----------------------------
+-- Records of GLB_ANES_EVENT
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_BASE_INFO`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_BASE_INFO`;
+CREATE TABLE `GLB_BASE_INFO` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `AGE` varchar(128) DEFAULT NULL COMMENT '年龄(岁)',
+  `SEX_CODE` varchar(128) DEFAULT NULL COMMENT '性别代码',
+  `SEX_NAME` varchar(128) DEFAULT NULL COMMENT '性别名称',
+  `BIRTH_DATE` datetime DEFAULT NULL COMMENT '出生日期',
+  `NATIONALITY_CODE` varchar(128) DEFAULT NULL COMMENT '民族',
+  `NATIONALITY_NAME` varchar(128) DEFAULT NULL COMMENT '民族',
+  `MARRIAGE_CODE` varchar(128) DEFAULT NULL COMMENT '婚姻',
+  `MARRIAGE_NAME` varchar(128) DEFAULT NULL COMMENT '婚姻',
+  `OCCUP_CODE` varchar(128) DEFAULT NULL COMMENT '职业',
+  `OCCUP_NAME` varchar(128) DEFAULT NULL COMMENT '职业',
+  `HEIGHT` varchar(128) DEFAULT NULL COMMENT '身高(cm)',
+  `WEIGHT` varchar(128) DEFAULT NULL COMMENT '体重(kg)',
+  `BSA` varchar(128) DEFAULT NULL COMMENT '体表面积(m2)',
+  `BMI` varchar(128) DEFAULT NULL COMMENT '身体质量指数',
+  `BLD_GROUP_CODE` varchar(128) DEFAULT NULL COMMENT '血型代码',
+  `BLD_GROUP_NAME` varchar(128) DEFAULT NULL COMMENT '血型名称',
+  `BLD_RH_TYPE` varchar(128) DEFAULT NULL COMMENT 'RH血型',
+  `POSTCODE` varchar(128) DEFAULT NULL COMMENT '邮编',
+  `PATIENT_BELONG` varchar(128) DEFAULT NULL COMMENT '属地',
+  `HIGHEST_EDU` varchar(128) DEFAULT NULL COMMENT '最高学历',
+  `CARD_TYPE` varchar(128) DEFAULT NULL COMMENT '证件类型',
+  `CARD_NO` varchar(128) DEFAULT NULL COMMENT '证件号码',
+  `PERMANENT_ADD` varchar(128) DEFAULT NULL COMMENT '常住地址',
+  `REGISTERED_ADD` varchar(128) DEFAULT NULL COMMENT '户口所在地',
+  `CONTACT` varchar(128) DEFAULT NULL COMMENT '联系人',
+  `CONTACT_NO` varchar(128) DEFAULT NULL COMMENT '联系电话',
+  `TELEPHONE_SOURCE` varchar(128) DEFAULT NULL COMMENT '电话来源',
+  `MEDICAL_TYPE` varchar(128) DEFAULT NULL COMMENT '医保类型',
+  `NAME` varchar(128) DEFAULT NULL COMMENT '姓名',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='基本信息';
+
+-- ----------------------------
+-- Records of GLB_BASE_INFO
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_CURE_VALUATION`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_CURE_VALUATION`;
+CREATE TABLE `GLB_CURE_VALUATION` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `ITEM_CODE` varchar(128) DEFAULT NULL COMMENT '记录代码（key）',
+  `ITEM_VALUE` varchar(128) DEFAULT NULL COMMENT '记录结果（value）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='从-疗效评价';
+
+-- ----------------------------
+-- Records of GLB_CURE_VALUATION
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_DIAG_INFO`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_DIAG_INFO`;
+CREATE TABLE `GLB_DIAG_INFO` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `DIAG_TYPE` varchar(128) DEFAULT NULL COMMENT '诊断类型',
+  `DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '诊断代码',
+  `DIAG_NAME` varchar(256) DEFAULT NULL COMMENT '诊断名称',
+  `DIAG_DTIME` datetime DEFAULT NULL COMMENT '诊断时间',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDXPATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='诊断记录';
+
+-- ----------------------------
+-- Records of GLB_DIAG_INFO
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_DRUG_TREAT`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_DRUG_TREAT`;
+CREATE TABLE `GLB_DRUG_TREAT` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `ITEM_CODE` varchar(128) DEFAULT NULL COMMENT '记录代码（key）',
+  `ITEM_VALUE` varchar(128) DEFAULT NULL COMMENT '记录结果（value）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`),
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_IDX` (`PATIENT_ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='药物治疗(靶向、中医)';
+
+-- ----------------------------
+-- Records of GLB_DRUG_TREAT
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_FOLLOW_RECORD`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_FOLLOW_RECORD`;
+CREATE TABLE `GLB_FOLLOW_RECORD` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `RECORD_NO` varchar(128) DEFAULT NULL COMMENT '随访编号',
+  `ITEM_CODE` varchar(128) DEFAULT NULL COMMENT '记录代码（key）',
+  `ITEM_VALUE` varchar(128) DEFAULT NULL COMMENT '记录结果（value）',
+  `RECORD_DTIME` datetime DEFAULT NULL COMMENT '随访时间',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='随访记录';
+
+-- ----------------------------
+-- Records of GLB_FOLLOW_RECORD
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_HISTORY_INFO`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_HISTORY_INFO`;
+CREATE TABLE `GLB_HISTORY_INFO` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `ITEM_CODE` varchar(128) DEFAULT NULL COMMENT '记录代码（key）',
+  `ITEM_VALUE` varchar(128) DEFAULT NULL COMMENT '记录结果（value）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='从-病史信息';
+
+-- ----------------------------
+-- Records of GLB_HISTORY_INFO
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_IN_HOS_INFO`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_IN_HOS_INFO`;
+CREATE TABLE `GLB_IN_HOS_INFO` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `INHOS_DTIME` datetime DEFAULT NULL COMMENT '入院时间',
+  `INHOS_DEPT_NAME` varchar(128) DEFAULT NULL COMMENT '入院科室',
+  `INHOS_DEPT_CODE` varchar(128) DEFAULT NULL COMMENT '入院科室代码',
+  `INHOS_WARD_NAME` varchar(128) DEFAULT NULL COMMENT '入院病区',
+  `INHOS_WARD_CODE` varchar(128) DEFAULT NULL COMMENT '入院病区代码',
+  `INHOS_DEPT_ROOM` varchar(128) DEFAULT NULL COMMENT '入院病房号',
+  `INHOS_BED_NO` varchar(128) DEFAULT NULL COMMENT '病床号',
+  `PRE_DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '初步诊断编码',
+  `PRE_DIAG_NAME` varchar(512) DEFAULT NULL COMMENT '初步诊断',
+  `INHOS_DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '入院诊断编码',
+  `INHOS_DIAG_NAME` varchar(512) DEFAULT NULL COMMENT '入院诊断',
+  `REV_DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '修正诊断编码',
+  `REV_DIAG_NAME` varchar(512) DEFAULT NULL COMMENT '修正诊断',
+  `INHOS_SOURCE` varchar(128) DEFAULT NULL COMMENT '入院来源（途径）',
+  `INHOS_CIRCS_CODE` varchar(128) DEFAULT NULL COMMENT '入院情况',
+  `NURSING_LEVEL` varchar(128) DEFAULT NULL COMMENT '护理级别',
+  `DIRECTOR_ID` varchar(128) DEFAULT NULL COMMENT '科主任工号',
+  `DIRECTOR_NAME` varchar(128) DEFAULT NULL COMMENT '科主任姓名',
+  `CHIEF_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '主任医师工号',
+  `CHIEF_DOCT_NAME` varchar(512) DEFAULT NULL COMMENT '主任医师姓名',
+  `CHARGE_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '主治医师工号',
+  `CHARGE_DOCT_NAME` varchar(512) DEFAULT NULL COMMENT '主治医师姓名',
+  `RESIDENT_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '住院医师工号',
+  `RESIDENT_DOCT_NAME` varchar(512) DEFAULT NULL COMMENT '住院医师姓名',
+  `RESP_NURSE_ID` varchar(128) DEFAULT NULL COMMENT '责任护士工号',
+  `RESP_NURSE_NAME` varchar(512) DEFAULT NULL COMMENT '责任护士姓名',
+  `HEIGHT` varchar(128) DEFAULT NULL COMMENT '身高（cm）',
+  `WEIGHT` varchar(128) DEFAULT NULL COMMENT '体重(kg)',
+  `DIASTOLIC` varchar(128) DEFAULT NULL COMMENT '舒张压（mmHg）',
+  `SYSTOLIC` varchar(128) DEFAULT NULL COMMENT '收缩压（mmHg）',
+  `PRE_HD` varchar(512) DEFAULT NULL COMMENT '伴随疾病（现病史）',
+  `PAS_HD` varchar(512) DEFAULT NULL COMMENT '个人史（既往史）',
+  `BLD_HD` varchar(512) DEFAULT NULL COMMENT '输血史',
+  `ALG_HD` varchar(512) DEFAULT NULL COMMENT '过敏史',
+  `PREGNANCY_HD` varchar(512) DEFAULT NULL COMMENT '妊娠史',
+  `FAM_HD` varchar(512) DEFAULT NULL COMMENT '家族史',
+  `CHIEF_COMPLAINTS` varchar(512) DEFAULT NULL COMMENT '主诉',
+  `BRE_RATE` varchar(128) DEFAULT NULL COMMENT '呼吸频率',
+  `TEMPERATURE` varchar(128) DEFAULT NULL COMMENT '体温(℃)',
+  `PULSE` varchar(128) DEFAULT NULL COMMENT '脉搏（次/分）',
+  `HEART_RATE` varchar(128) DEFAULT NULL COMMENT '心率（次/分）',
+  `PHYSICAL_EXAM` varchar(512) DEFAULT NULL COMMENT 'PHYEXAM',
+  `AUXILIARY_EXAM` varchar(512) DEFAULT NULL COMMENT '辅助检查',
+  `VITALSIGNS` varchar(512) DEFAULT NULL COMMENT '生命体征',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='入院信息';
+
+-- ----------------------------
+-- Records of GLB_IN_HOS_INFO
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_LAB_LARDRU`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_LAB_LARDRU`;
+CREATE TABLE `GLB_LAB_LARDRU` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `REPORT_SEQ` varchar(128) DEFAULT NULL COMMENT '报告单项目序列号',
+  `BACTERIA_NAME` varchar(128) DEFAULT NULL COMMENT '细菌名称',
+  `ALLERGY_NAME` varchar(128) DEFAULT NULL COMMENT '药敏名称',
+  `RESISTANT_RESULT` varchar(128) DEFAULT NULL COMMENT '抗药结果',
+  `VALUE_RANGE` varchar(128) DEFAULT NULL COMMENT '参考范围',
+  `LAB_METHOD` varchar(128) DEFAULT NULL COMMENT '检验方法',
+  `LAB_RESULT` varchar(128) DEFAULT NULL COMMENT '检验结果',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='药敏培养报告';
+
+-- ----------------------------
+-- Records of GLB_LAB_LARDRU
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_LAB_LARGERM`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_LAB_LARGERM`;
+CREATE TABLE `GLB_LAB_LARGERM` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `REPORT_SEQ` varchar(128) DEFAULT NULL COMMENT '报告单项目序列号',
+  `BACTERIA_NAME` varchar(128) DEFAULT NULL COMMENT '细菌名称',
+  `BACTERIA_COUNT` varchar(128) DEFAULT NULL COMMENT '菌落计数',
+  `CULTURE_MEDIA` varchar(128) DEFAULT NULL COMMENT '培养基',
+  `CULTURE_TIME` datetime DEFAULT NULL COMMENT '培养时间',
+  `CULTRUE_CONDITION` varchar(128) DEFAULT NULL COMMENT '培养条件',
+  `LAB_RESULT` varchar(128) DEFAULT NULL COMMENT '检验结果',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='细菌培养报告';
+
+-- ----------------------------
+-- Records of GLB_LAB_LARGERM
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_LAB_RESULT`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_LAB_RESULT`;
+CREATE TABLE `GLB_LAB_RESULT` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室编号',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `GET_DTIME` datetime DEFAULT NULL COMMENT '采样时间',
+  `SEND_DTIME` datetime DEFAULT NULL COMMENT '样本送检时间',
+  `TEST_DTIME` datetime DEFAULT NULL COMMENT '样本检验时间',
+  `REPORT_DTIME` datetime DEFAULT NULL COMMENT '出具报告时间',
+  `TEST_CODE` varchar(128) DEFAULT NULL COMMENT '检验单代码',
+  `TEST_NAME` varchar(512) DEFAULT NULL COMMENT '检验单名称',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='实验室检验记录';
+
+-- ----------------------------
+-- Records of GLB_LAB_RESULT
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_OP_APPLY_INFO`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_OP_APPLY_INFO`;
+CREATE TABLE `GLB_OP_APPLY_INFO` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `OP_APPLY_NO` varchar(128) DEFAULT NULL COMMENT '手术申请编号',
+  `OP_APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `OP_APPLY_DEPT_CODE` varchar(128) DEFAULT NULL COMMENT '申请科室代码',
+  `OP_APPLY_DEPT_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `OP_APPLY_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '申请医生工号',
+  `OP_APPLY_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '申请医生姓名',
+  `EMER_FLAG` varchar(128) DEFAULT NULL COMMENT '是否加急',
+  `OP_TYPE_CODE` varchar(128) DEFAULT NULL COMMENT '手术类型代码',
+  `OP_TYPE_NAME` varchar(128) DEFAULT NULL COMMENT '手术类型名称',
+  `PRE_DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '术前诊断代码',
+  `PRE_DIAG_NAME` varchar(512) DEFAULT NULL COMMENT '术前诊断名称',
+  `OP_DTIME` datetime DEFAULT NULL COMMENT '拟手术日期',
+  `OP_CODE` varchar(128) DEFAULT NULL COMMENT '拟手术代码',
+  `OP_NAME` varchar(128) DEFAULT NULL COMMENT '拟手术名称',
+  `PART_CODE` varchar(128) DEFAULT NULL COMMENT '手术/操作-目标部位代码',
+  `PART_NAME` varchar(128) DEFAULT NULL COMMENT '手术/操作-目标部位名称',
+  `ANES_WAY_CODE` varchar(128) DEFAULT NULL COMMENT '麻醉方法',
+  `ANES_WAY_NAME` varchar(128) DEFAULT NULL COMMENT '麻醉方法名称',
+  `OP_LEVEL` varchar(128) DEFAULT NULL COMMENT '手术级别',
+  `OP_ASEP_FLAG` varchar(128) DEFAULT NULL COMMENT '是否无菌手术标识',
+  `OP_COMO_FLAG` varchar(128) DEFAULT NULL COMMENT '手术合并症标识',
+  `OP_COMP_FLAG` varchar(128) DEFAULT NULL COMMENT '手术并发症标识',
+  `OP_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '手术医生工号',
+  `OP_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '手术医生姓名',
+  `OP_DEPT_CODE` varchar(128) DEFAULT NULL COMMENT '手术科室代码',
+  `OP_DEPT_NAME` varchar(128) DEFAULT NULL COMMENT '手术科室名称',
+  `OP_ASS_DOCT_ID_1` varchar(128) DEFAULT NULL COMMENT '第一助手医生工号',
+  `OP_ASS_DOCT_NAME_1` varchar(128) DEFAULT NULL COMMENT '第一助手医生姓名',
+  `OP_ASS_DOCT_ID_2` varchar(128) DEFAULT NULL COMMENT '第二助手医生工号',
+  `OP_ASS_DOCT_NAME_2` varchar(128) DEFAULT NULL COMMENT '第二助手医生姓名',
+  `OP_ANES_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '麻醉医生工号',
+  `OP_ANES_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '麻醉医生姓名',
+  `NOTE` varchar(2048) DEFAULT NULL COMMENT '备注说明',
+  `INTE_NAME` varchar(128) DEFAULT NULL COMMENT '介入物名称',
+  `DRAINAGE_FLAG` varchar(128) DEFAULT NULL COMMENT '是否引流',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='手术申请信息';
+
+-- ----------------------------
+-- Records of GLB_OP_APPLY_INFO
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_OP_ASSESS`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_OP_ASSESS`;
+CREATE TABLE `GLB_OP_ASSESS` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `ITEM_CODE` varchar(128) DEFAULT NULL COMMENT '记录代码（key）',
+  `ITEM_VALUE` varchar(128) DEFAULT NULL COMMENT '记录结果（value）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='从-治疗前评估';
+
+-- ----------------------------
+-- Records of GLB_OP_ASSESS
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_OP_INFO`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_OP_INFO`;
+CREATE TABLE `GLB_OP_INFO` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `OP_APPLY_NO` varchar(128) DEFAULT NULL COMMENT '手术申请编号',
+  `OP_RECORD_NO` varchar(128) DEFAULT NULL COMMENT '手术记录编号',
+  `OP_DTIME` datetime DEFAULT NULL COMMENT '手术操作日期',
+  `OP_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '手术医生工号',
+  `OP_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '手术医生姓名',
+  `OP_ANES_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '麻醉医生工号',
+  `OP_ANES_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '麻醉医生姓名',
+  `OP_ASS_DOCT_ID_1` varchar(128) DEFAULT NULL COMMENT '第一助手医生工号',
+  `OP_ASS_DOCT_NAME_1` varchar(128) DEFAULT NULL COMMENT '第一助手医生姓名',
+  `OP_ASS_DOCT_ID_2` varchar(128) DEFAULT NULL COMMENT '第二助手医生工号',
+  `OP_ASS_DOCT_NAME_2` varchar(128) DEFAULT NULL COMMENT '第二助手医生姓名',
+  `OP_ASS_DOCT_ID_3` varchar(128) DEFAULT NULL COMMENT '第三助手医生工号',
+  `OP_ASS_DOCT_NAME_3` varchar(128) DEFAULT NULL COMMENT '第三助手医生姓名',
+  `OP_ASS_DOCT_ID_4` varchar(128) DEFAULT NULL COMMENT '第四助手医生工号',
+  `OP_ASS_DOCT_NAME_4` varchar(128) DEFAULT NULL COMMENT '第四助手医生姓名',
+  `OP_BEGIN_DTIME` datetime DEFAULT NULL COMMENT '手术开始时间',
+  `OP_END_DTIME` datetime DEFAULT NULL COMMENT '手术结束时间',
+  `OP_CODE` varchar(128) DEFAULT NULL COMMENT '手术/操作-代码',
+  `OP_NAME` varchar(128) DEFAULT NULL COMMENT '手术/操作-名称',
+  `PART_CODE` varchar(128) DEFAULT NULL COMMENT '手术/操作-目标部位代码',
+  `PART_NAME` varchar(128) DEFAULT NULL COMMENT '手术/操作-目标部位名称',
+  `OP_LEVEL` varchar(128) DEFAULT NULL COMMENT '手术级别',
+  `OP_POSE` varchar(128) DEFAULT NULL COMMENT '手术体位',
+  `OP_DETAIL` varchar(512) DEFAULT NULL COMMENT '手术方式',
+  `OP_ASEP_FLAG` varchar(128) DEFAULT NULL COMMENT '是否无菌手术标识',
+  `OP_COMO_FLAG` varchar(128) DEFAULT NULL COMMENT '手术合并症标识',
+  `OP_COMP_FLAG` varchar(128) DEFAULT NULL COMMENT '手术并发症标识',
+  `OP_DEPT_CODE` varchar(128) DEFAULT NULL COMMENT '手术科室代码',
+  `OP_DEPT_NAME` varchar(128) DEFAULT NULL COMMENT '手术科室名称',
+  `OP_DOCT_DEPT_CODE` varchar(128) DEFAULT NULL COMMENT '手术医生所在科室代码',
+  `OP_DOCT_DEPT_NAME` varchar(128) DEFAULT NULL COMMENT '手术医生所在科室名称',
+  `STAY_DEPT_CODE` varchar(128) DEFAULT NULL COMMENT '病人所在科室代码',
+  `STAY_DEPT_NAME` varchar(128) DEFAULT NULL COMMENT '病人所在科室名称',
+  `OP_SECOND_FLAG` varchar(128) DEFAULT NULL COMMENT '非计划二次手术',
+  `ISOLATION_FLAG` varchar(128) DEFAULT NULL COMMENT '隔离标识',
+  `ANES_WAY_CODE` varchar(128) DEFAULT NULL COMMENT '麻醉方法',
+  `ANES_WAY_NAME` varchar(128) DEFAULT NULL COMMENT '麻醉方法名称',
+  `INCI_LEVEL_CODE` varchar(128) DEFAULT NULL COMMENT '切口分类',
+  `INCI_LEVEL_NAME` varchar(128) DEFAULT NULL COMMENT '切口分类名称',
+  `HEAL_LEVEL_CODE` varchar(128) DEFAULT NULL COMMENT '愈合分级',
+  `HEAL_LEVEL_NAME` varchar(128) DEFAULT NULL COMMENT '愈合分级名称',
+  `HEAL_DETAIL` varchar(512) DEFAULT NULL COMMENT '愈合方式',
+  `PRE_DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '术前诊断代码',
+  `PRE_DIAG_NAME` varchar(512) DEFAULT NULL COMMENT '术前诊断名称',
+  `AFTER_DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '术后诊断代码',
+  `AFTER_DIAG_NAME` varchar(512) DEFAULT NULL COMMENT '术后诊断名称',
+  `ICU_DAYS` varchar(128) DEFAULT NULL COMMENT 'ICU天数',
+  `INFECT_FLAG` varchar(128) DEFAULT NULL COMMENT '术后感染',
+  `OP_BLD_LOSE` varchar(128) DEFAULT NULL COMMENT '术中出血量',
+  `OP_BLD_SELF` varchar(128) DEFAULT NULL COMMENT '自体回输量',
+  `OP_FLOW24` varchar(128) DEFAULT NULL COMMENT '术后24小时引流量',
+  `RBC_INPUT` varchar(128) DEFAULT NULL COMMENT '红细胞输入量',
+  `PLT_INPUT` varchar(128) DEFAULT NULL COMMENT '血小板输入量',
+  `PLASMA_INPUT` varchar(128) DEFAULT NULL COMMENT '血浆输入量',
+  `CRYOPRECIPITATE_INPUT` varchar(128) DEFAULT NULL COMMENT '冷沉淀输入量',
+  `CRYSTAL_INPUT` varchar(128) DEFAULT NULL COMMENT '晶体输入量',
+  `COLLOID_INPUT` varchar(128) DEFAULT NULL COMMENT '胶体输入量',
+  `TOTAL_INPUT` varchar(128) DEFAULT NULL COMMENT '总入量',
+  `TOTAL_OUTPUT` varchar(128) DEFAULT NULL COMMENT '总出量',
+  `URINE_OUTPUT` varchar(128) DEFAULT NULL COMMENT '尿量',
+  `BLD_CYCLE_TIME` varchar(128) DEFAULT NULL COMMENT '血液体外循环时间',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='手术记录信息';
+
+-- ----------------------------
+-- Records of GLB_OP_INFO
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_OP_TUM`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_OP_TUM`;
+CREATE TABLE `GLB_OP_TUM` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `OP_RECORD_NO` varchar(128) DEFAULT NULL COMMENT '手术记录编号',
+  `ITEM_CODE` varchar(128) DEFAULT NULL COMMENT '记录代码（key）',
+  `ITEM_VALUE` varchar(128) DEFAULT NULL COMMENT '记录结果（value）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='从-肿瘤治疗';
+
+-- ----------------------------
+-- Records of GLB_OP_TUM
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_ORDER_REC`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_ORDER_REC`;
+CREATE TABLE `GLB_ORDER_REC` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `ORDER_NO` varchar(128) DEFAULT NULL COMMENT '医嘱序号',
+  `ORDER_SUB_NO` varchar(128) DEFAULT NULL COMMENT '医嘱子序号',
+  `ORDER_DTIME` datetime DEFAULT NULL COMMENT '用药时间/医嘱执行时间',
+  `ORDER_CLASS` varchar(128) DEFAULT NULL COMMENT '医嘱类别',
+  `ORDER_TEXT` varchar(1024) DEFAULT NULL COMMENT '医嘱内容',
+  `ORDER_ADMINISTRATION` varchar(128) DEFAULT NULL COMMENT '用药途径编码',
+  `DRUG_TYPE` varchar(128) DEFAULT NULL COMMENT '药物类型',
+  `DRUG_NAME` varchar(128) DEFAULT NULL COMMENT '药物名称',
+  `DOSE_NUM` varchar(128) DEFAULT NULL COMMENT '剂量',
+  `DOSE_UNIT` varchar(128) DEFAULT NULL COMMENT '剂量单位',
+  `ORDER_DURATION` varchar(128) DEFAULT NULL COMMENT '持续时间',
+  `ORDER_DURATION_UNIT` varchar(128) DEFAULT NULL COMMENT '持续时间单位',
+  `ORDER_START_DTIME` datetime DEFAULT NULL COMMENT '开始时间',
+  `ORDER_END_DTIME` datetime DEFAULT NULL COMMENT '结束时间',
+  `ORDER_FREQUENCY` varchar(128) DEFAULT NULL COMMENT '执行频率',
+  `ORDER_FRE_DETAIL` varchar(1024) DEFAULT NULL COMMENT '执行描述',
+  `ORDER_NURSE_DTIME` datetime DEFAULT NULL COMMENT '护士执行时间',
+  `ORDER_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '开医嘱医生工号',
+  `ORDER_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '开医嘱医生姓名',
+  `ORDER_STOP_DTIME` datetime DEFAULT NULL COMMENT '停医嘱时间',
+  `ORDER_STOP_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '停医嘱医生工号',
+  `ORDER_STOP_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '停医嘱医生姓名',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='医嘱记录（医嘱用药、手术期间用药）';
+
+-- ----------------------------
+-- Records of GLB_ORDER_REC
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_OUT_HOS_INFO`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_OUT_HOS_INFO`;
+CREATE TABLE `GLB_OUT_HOS_INFO` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `INHOS_DTIME` datetime DEFAULT NULL COMMENT '入院时间',
+  `OUTHOS_DTIME` datetime DEFAULT NULL COMMENT '出院时间',
+  `ICU_DAYS` varchar(128) DEFAULT NULL COMMENT 'ICU住院总天数',
+  `INHOS_DAYS` varchar(128) DEFAULT NULL COMMENT '住院天数',
+  `OUTHOS_DEPT_NAME` varchar(128) DEFAULT NULL COMMENT '出院科室',
+  `OUTHOS_DEPT_CODE` varchar(128) DEFAULT NULL COMMENT '出院科室代码',
+  `OUTHOS_WARD_NAME` varchar(128) DEFAULT NULL COMMENT '出院病区',
+  `OUTHOS_WARD_CODE` varchar(128) DEFAULT NULL COMMENT '出院病区代码',
+  `OUTHOS_BED_NO` varchar(128) DEFAULT NULL COMMENT '出院床号',
+  `DIRECTOR_ID` varchar(128) DEFAULT NULL COMMENT '科主任工号',
+  `DIRECTOR_NAME` varchar(128) DEFAULT NULL COMMENT '科主任姓名',
+  `CHIEF_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '主任医师工号',
+  `CHIEF_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '主任医师姓名',
+  `CHARGE_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '主治医师工号',
+  `CHARGE_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '主治医师姓名',
+  `RESIDENT_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '住院医师工号',
+  `RESIDENT_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '住院医师姓名',
+  `RESP_NURSE_ID` varchar(128) DEFAULT NULL COMMENT '责任护士工号',
+  `RESP_NURSE_NAME` varchar(128) DEFAULT NULL COMMENT '责任护士姓名',
+  `INHOS_DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '入院诊断编码',
+  `INHOS_DIAG_NAME` varchar(128) DEFAULT NULL COMMENT '入院诊断',
+  `OUTH_DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '出院诊断代码',
+  `OUTH_DIAG_NAME` varchar(128) DEFAULT NULL COMMENT '出院诊断',
+  `TREATMENT_SCHEDULE` varchar(1024) DEFAULT NULL COMMENT '治疗方案',
+  `TREATMENT_RECORD` varchar(1024) DEFAULT NULL COMMENT '治疗经过',
+  `OUTHOS_CONDITION` varchar(1024) DEFAULT NULL COMMENT '出院情况',
+  `OUTH_ORDER` varchar(1024) DEFAULT NULL COMMENT '出院医嘱',
+  `OUTH_RESULT_CODE` varchar(128) DEFAULT NULL COMMENT '治疗结果代码',
+  `OUTH_WAY` varchar(128) DEFAULT NULL COMMENT '离院方式',
+  `FEE_TOTAL` varchar(128) DEFAULT NULL COMMENT '住院总费用-金额（元）',
+  `FEE_OP` varchar(128) DEFAULT NULL COMMENT '手术治疗费用（元）',
+  `FEE_BLOOD` varchar(128) DEFAULT NULL COMMENT '血液和血液制品费用（元）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='出院信息';
+
+-- ----------------------------
+-- Records of GLB_OUT_HOS_INFO
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_RIS_REPORT_DETAIL`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_RIS_REPORT_DETAIL`;
+CREATE TABLE `GLB_RIS_REPORT_DETAIL` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `ITEM_CODE` varchar(128) DEFAULT NULL COMMENT '记录代码（key）',
+  `ITEM_VALUE` varchar(128) DEFAULT NULL COMMENT '记录结果（value）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='从-影像学检查明细';
+
+-- ----------------------------
+-- Records of GLB_RIS_REPORT_DETAIL
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_RIS_REPORT_INFO`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_RIS_REPORT_INFO`;
+CREATE TABLE `GLB_RIS_REPORT_INFO` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `REPORT_NO` varchar(128) DEFAULT NULL COMMENT '报告单号',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `SEQ_NO` varchar(128) DEFAULT NULL COMMENT '申请单内部流水号',
+  `EXAM_DTIME` datetime DEFAULT NULL COMMENT '检查时间（送检日期）',
+  `EXAM_DEP` varchar(128) DEFAULT NULL COMMENT '检查科室',
+  `ITEM_NAME` varchar(128) DEFAULT NULL COMMENT '检查项目',
+  `EXAM_TYPE` varchar(128) DEFAULT NULL COMMENT '检查分类',
+  `PART_NAME` varchar(128) DEFAULT NULL COMMENT '检查部位',
+  `EXAM_FLAG` varchar(128) DEFAULT NULL COMMENT '检查所见',
+  `EXAM_RESULT` varchar(128) DEFAULT NULL COMMENT '检查结论',
+  `ABNO_FLAG` varchar(128) DEFAULT NULL COMMENT '是否异常',
+  `ABNO_DESC` varchar(128) DEFAULT NULL COMMENT '异常描述',
+  `NOTE` varchar(2048) DEFAULT NULL COMMENT '备注说明',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='临床检查结果记录';
+
+-- ----------------------------
+-- Records of GLB_RIS_REPORT_INFO
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `GLB_VITAL_SIGNS`
+-- ----------------------------
+DROP TABLE IF EXISTS `GLB_VITAL_SIGNS`;
+CREATE TABLE `GLB_VITAL_SIGNS` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `MEASURING_TIME` datetime DEFAULT NULL COMMENT '测量时刻',
+  `VITAL_TYPE` varchar(128) DEFAULT NULL COMMENT '测量项目',
+  `VITAL_VALUE` varchar(128) DEFAULT NULL COMMENT '测量值',
+  `VITAL_UNIT` varchar(128) DEFAULT NULL COMMENT '测量单位',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='生命体征';
+
+-- ----------------------------
+-- Records of GLB_VITAL_SIGNS
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `LOCALE_CONFIG`
+-- ----------------------------
+DROP TABLE IF EXISTS `LOCALE_CONFIG`;
+CREATE TABLE `LOCALE_CONFIG` (
+  `ID` bigint(11) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `KEY` varchar(256) NOT NULL COMMENT '键',
+  `VALUE` varchar(2048) DEFAULT NULL COMMENT '值',
+  `TITLE` varchar(2048) DEFAULT NULL COMMENT '名称',
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `UK_UNIQUE` (`KEY`)
+) ENGINE=InnoDB AUTO_INCREMENT=62 DEFAULT CHARSET=utf8 COMMENT='P1_to_P2参数配置表';
+
+
+-- ----------------------------
+-- Table structure for `TRF_BLD_APP_CAP`
+-- ----------------------------
+DROP TABLE IF EXISTS `TRF_BLD_APP_CAP`;
+CREATE TABLE `TRF_BLD_APP_CAP` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `APPLY_SUB_NO` varchar(128) DEFAULT NULL COMMENT '申请子单号',
+  `BLD_TYPE_CODE` varchar(128) DEFAULT NULL COMMENT '申请血型(I类)',
+  `BLD_TYPE_NAME` varchar(128) DEFAULT NULL COMMENT '申请血型(I类)',
+  `BLD_TYPES_CODE` varchar(128) DEFAULT NULL COMMENT '申请血型(II类)',
+  `BLD_TYPES_NAME` varchar(128) DEFAULT NULL COMMENT '申请血型(II类)',
+  `BLD_CAPACITY` varchar(128) DEFAULT NULL COMMENT '申请量（单位）',
+  `BLD_CAPACITY_HOS` varchar(128) DEFAULT NULL COMMENT '申请量（原始值）',
+  `PURPOSE` varchar(512) DEFAULT NULL COMMENT '用血目的',
+  `ESTIMATED_DTIME` datetime DEFAULT NULL COMMENT '预计用血时间',
+  `SUB_APPLY_DTIME` datetime DEFAULT NULL COMMENT '子单申请时间',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE,
+  KEY `IDX_APPLY_NO` (`APPLY_NO`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='申血记录';
+
+-- ----------------------------
+-- Records of TRF_BLD_APP_CAP
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `TRF_BLD_APP_REC`
+-- ----------------------------
+DROP TABLE IF EXISTS `TRF_BLD_APP_REC`;
+CREATE TABLE `TRF_BLD_APP_REC` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `HEIGHT` varchar(128) DEFAULT NULL COMMENT '身高(cm)',
+  `WEIGHT` varchar(128) DEFAULT NULL COMMENT '体重(kg)',
+  `LAB_HB` varchar(128) DEFAULT NULL COMMENT '血红蛋白测定',
+  `BLD_GROUP_CODE` varchar(128) DEFAULT NULL COMMENT '血型',
+  `BLD_GROUP_NAME` varchar(128) DEFAULT NULL COMMENT '血型名称',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `APPLY_DTIME` datetime DEFAULT NULL COMMENT '申请时间',
+  `APPLY_DEP` varchar(128) DEFAULT NULL COMMENT '申请科室',
+  `APPLY_DEP_NAME` varchar(128) DEFAULT NULL COMMENT '申请科室名称',
+  `APPLY_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '申请医生工号',
+  `APPLY_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '申请医生姓名',
+  `BLD_INUSE` varchar(512) DEFAULT NULL COMMENT '血液来源/用血方式',
+  `PURPOSE` varchar(512) DEFAULT NULL COMMENT '用血目的',
+  `ESTIMATED_DTIME` datetime DEFAULT NULL COMMENT '预计用血时间',
+  `OP_DTIME` datetime DEFAULT NULL COMMENT '拟手术日期',
+  `OP_CODE` varchar(128) DEFAULT NULL COMMENT '拟手术代码',
+  `OP_NAME` varchar(128) DEFAULT NULL COMMENT '拟手术名称',
+  `APPLY_GATHER_DTIME` datetime DEFAULT NULL COMMENT '血库收到时间(审核时间)',
+  `DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '诊断代码',
+  `DIAG_NAME` varchar(128) DEFAULT NULL COMMENT '诊断名称',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE,
+  KEY `IDX_APPLY_NO` (`APPLY_NO`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='申血记录';
+
+-- ----------------------------
+-- Records of TRF_BLD_APP_REC
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `TRF_BLD_MATCH_REC`
+-- ----------------------------
+DROP TABLE IF EXISTS `TRF_BLD_MATCH_REC`;
+CREATE TABLE `TRF_BLD_MATCH_REC` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `MATCH_SHEET_NO` varchar(128) DEFAULT NULL COMMENT '配血单号',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `MATCH_SUB_NO` varchar(128) DEFAULT NULL COMMENT '申请单子单号',
+  `BLD_NO` varchar(128) DEFAULT NULL COMMENT '血袋编号',
+  `MATCH_METCH` varchar(128) DEFAULT NULL COMMENT '交叉配血方法',
+  `MATCH_RESULT` varchar(128) DEFAULT NULL COMMENT '交叉配血结果',
+  `MATCH_DATE` datetime DEFAULT NULL COMMENT '配血日期',
+  `MATCH_OPERATOR` varchar(128) DEFAULT NULL COMMENT '配血者',
+  `INVAL_DATE` datetime DEFAULT NULL COMMENT '失效日期',
+  `STOP_DATE` datetime DEFAULT NULL COMMENT '停止日期',
+  `BLOOD_MATCH` varchar(128) DEFAULT NULL COMMENT '配血划价',
+  `FIRST_RESULT` varchar(128) DEFAULT NULL COMMENT '主侧',
+  `SECOND_RESULT` varchar(128) DEFAULT NULL COMMENT '次侧',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_APPLY_NO` (`APPLY_NO`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='配血记录';
+
+-- ----------------------------
+-- Records of TRF_BLD_MATCH_REC
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `TRF_BLD_SEND_REC`
+-- ----------------------------
+DROP TABLE IF EXISTS `TRF_BLD_SEND_REC`;
+CREATE TABLE `TRF_BLD_SEND_REC` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `BLD_NO` varchar(128) DEFAULT NULL COMMENT '血袋编号',
+  `BLD_INUSE` varchar(128) DEFAULT NULL COMMENT '血液来源/用血方式',
+  `BLD_TYPE_CODE` varchar(128) DEFAULT NULL COMMENT '血袋I分类',
+  `BLD_TYPE_NAME` varchar(128) DEFAULT NULL COMMENT '血袋I分类',
+  `BLD_TYPES_CODE` varchar(128) DEFAULT NULL COMMENT '血袋II分类',
+  `BLD_TYPES_NAME` varchar(128) DEFAULT NULL COMMENT '血袋II分类',
+  `APPLY_NO` varchar(128) DEFAULT NULL COMMENT '申请单号',
+  `BLD_UNIT` varchar(128) DEFAULT NULL COMMENT '血袋单位',
+  `BLD_UNIT_HOS` varchar(128) DEFAULT NULL COMMENT '血袋单位(原始值)',
+  `BLD_GROUP_CODE` varchar(128) DEFAULT NULL COMMENT '血型',
+  `BLD_GROUP_NAME` varchar(128) DEFAULT NULL COMMENT '血型名称',
+  `BLD_OUT_STATUS` varchar(128) DEFAULT NULL COMMENT '血液在库状态',
+  `BLD_SEND_NO` varchar(128) DEFAULT NULL COMMENT '发血单号',
+  `BLD_SEND_DTIME` datetime DEFAULT NULL COMMENT '发血时间',
+  `BLD_COLLECT_TIME` datetime DEFAULT NULL COMMENT '采血时间',
+  `BLD_EXPIRATION_TIME` datetime DEFAULT NULL COMMENT '血液过期时间',
+  `BLD_SAVED_DAYS` varchar(128) DEFAULT NULL COMMENT '已保存天数',
+  `BLD_SEND_PER_ID` varchar(128) DEFAULT NULL COMMENT '发血人员工号',
+  `BLD_PER_SEND_NAME` varchar(128) DEFAULT NULL COMMENT '发血人员姓名',
+  `BLD_TAKE_PER_ID` varchar(128) DEFAULT NULL COMMENT '取血人员工号',
+  `BLD_TAKE_PER_NAME` varchar(128) DEFAULT NULL COMMENT '取血人员姓名',
+  `PURPOSE` varchar(255) DEFAULT NULL,
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE,
+  KEY `IDX_BLD_SEND_NO` (`BLD_SEND_NO`) USING BTREE,
+  KEY `IDX_APPLY_NO` (`APPLY_NO`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='发血记录';
+
+-- ----------------------------
+-- Records of TRF_BLD_SEND_REC
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `TRF_BLD_TRANS_ADV_REACT`
+-- ----------------------------
+DROP TABLE IF EXISTS `TRF_BLD_TRANS_ADV_REACT`;
+CREATE TABLE `TRF_BLD_TRANS_ADV_REACT` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `EFFECT_TYPE` varchar(128) DEFAULT NULL COMMENT '不良反应种类',
+  `EFFECT_SYMPTOM` varchar(512) DEFAULT NULL COMMENT '不良反应症状',
+  `EFFECT_START_DTIME` datetime DEFAULT NULL COMMENT '开始反应时间',
+  `EMERGENCY` varchar(128) DEFAULT NULL COMMENT '应急处理',
+  `EFFECT_RESULT` varchar(512) DEFAULT NULL COMMENT '不良反应所致结果',
+  `EFFECT_REASON` varchar(512) DEFAULT NULL COMMENT '不良反应原因',
+  `BLOOD_EMERGENCY` varchar(128) DEFAULT NULL COMMENT '输血科处理情况',
+  `BLD_TRANS_TYPE_1` varchar(128) DEFAULT NULL COMMENT '已输血成分I',
+  `BLD_TRANS_COUNT_1` varchar(128) DEFAULT NULL COMMENT '已输血量I',
+  `BLD_TRANS_TYPE_2` varchar(128) DEFAULT NULL COMMENT '已输血成分II',
+  `BLD_TRANS_COUNT_2` varchar(128) DEFAULT NULL COMMENT '已输血量II',
+  `BLD_TRANS_TYPE_3` varchar(128) DEFAULT NULL COMMENT '已输血成分III',
+  `BLD_TRANS_COUNT_3` varchar(128) DEFAULT NULL COMMENT '已输血量III',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='输血不良反应记录';
+
+-- ----------------------------
+-- Records of TRF_BLD_TRANS_ADV_REACT
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `TRF_BLD_TRANS_REC`
+-- ----------------------------
+DROP TABLE IF EXISTS `TRF_BLD_TRANS_REC`;
+CREATE TABLE `TRF_BLD_TRANS_REC` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `BLD_NO` varchar(128) DEFAULT NULL COMMENT '血袋编号',
+  `BLD_TYPE_CODE` varchar(128) DEFAULT NULL COMMENT '血袋I分类',
+  `BLD_TYPE_NAME` varchar(128) DEFAULT NULL COMMENT '血袋I分类',
+  `BLD_TYPES_CODE` varchar(128) DEFAULT NULL COMMENT '血袋II分类',
+  `BLD_TYPES_NAME` varchar(128) DEFAULT NULL COMMENT '血袋II分类',
+  `TRAS_BEGIN_DTIME` datetime DEFAULT NULL COMMENT '输血开始时间',
+  `TRAS_END_DTIME` datetime DEFAULT NULL COMMENT '输血结束时间',
+  `REAL_INPUT_UNIT` varchar(128) DEFAULT NULL COMMENT '实际输入量',
+  `REAL_INPUT_UNIT_HOS` varchar(128) DEFAULT NULL COMMENT '实际输入量(原始值)',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `OUTP_ID` varchar(128) DEFAULT NULL COMMENT '门诊号',
+  `INP_ID` varchar(128) DEFAULT NULL COMMENT '住院号',
+  `INHOS_TIMES` varchar(11) DEFAULT NULL COMMENT '住院标识（住院次数）',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='输血记录';
+
+-- ----------------------------
+-- Records of TRF_BLD_TRANS_REC
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `TRF_ICU_BASE_INFO`
+-- ----------------------------
+DROP TABLE IF EXISTS `TRF_ICU_BASE_INFO`;
+CREATE TABLE `TRF_ICU_BASE_INFO` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '就诊次数',
+  `ICU_REPORTNO` varchar(128) DEFAULT NULL COMMENT 'ICU记录单号',
+  `INOUT_FLAG` varchar(128) DEFAULT NULL COMMENT '入出标志',
+  `INOUT_DEPT` varchar(128) DEFAULT NULL COMMENT '入出科室',
+  `RESP_DOCT_ID` varchar(128) DEFAULT NULL COMMENT '责任医师工号',
+  `RESP_DOCT_NAME` varchar(128) DEFAULT NULL COMMENT '责任医师姓名',
+  `INHOS_DIAG_CODE` varchar(128) DEFAULT NULL COMMENT '入院诊断编码',
+  `INHOS_DIAG_NAME` varchar(128) DEFAULT NULL COMMENT '入院诊断',
+  `WEIGHT` varchar(128) DEFAULT NULL COMMENT '体重(KG)',
+  `CONSCIOUSNESS` varchar(128) DEFAULT NULL COMMENT '意识情况',
+  `DRAINSGE_PIPE` varchar(128) DEFAULT NULL COMMENT '引流管道',
+  `DIETARY_SITUATION` varchar(128) DEFAULT NULL COMMENT '饮食情况',
+  `SKIN_SITUATION` varchar(128) DEFAULT NULL COMMENT '皮肤情况',
+  `CIRCULATION` varchar(128) DEFAULT NULL COMMENT '末梢循环',
+  `OBSEERVATION` varchar(128) DEFAULT NULL COMMENT '病情观察',
+  `NURSING_CARE` varchar(128) DEFAULT NULL COMMENT '护理措施',
+  `ICU_NURSE_CODE` varchar(128) DEFAULT NULL COMMENT '记录护士工号',
+  `ICU_NURSE_NAME` varchar(128) DEFAULT NULL COMMENT '记录护士姓名',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='ICU记录表';
+
+-- ----------------------------
+-- Records of TRF_ICU_BASE_INFO
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `TRF_ICU_EVENT_RECORD`
+-- ----------------------------
+DROP TABLE IF EXISTS `TRF_ICU_EVENT_RECORD`;
+CREATE TABLE `TRF_ICU_EVENT_RECORD` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '就诊次数',
+  `ICU_REPORTNO` varchar(128) DEFAULT NULL COMMENT 'ICU记录单号',
+  `OPERATION_TYPE` varchar(128) DEFAULT NULL COMMENT '操作类型',
+  `OPERATION_STARTTIME` datetime DEFAULT NULL COMMENT '操作开始时间',
+  `OPERATION_ENDTIME` datetime DEFAULT NULL COMMENT '操作结束时间',
+  `OPERATION_DESCRIPTION` varchar(128) DEFAULT NULL COMMENT '操作描述',
+  `ICU_NURSE_CODE` varchar(128) DEFAULT NULL COMMENT '记录人工号',
+  `ICU_NURSE_NAME` varchar(128) DEFAULT NULL COMMENT '记录人姓名',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='ICU事件操作信息';
+
+-- ----------------------------
+-- Records of TRF_ICU_EVENT_RECORD
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for `TRF_ICU_MONITOR_RECORD`
+-- ----------------------------
+DROP TABLE IF EXISTS `TRF_ICU_MONITOR_RECORD`;
+CREATE TABLE `TRF_ICU_MONITOR_RECORD` (
+  `ID` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '物理主键',
+  `BID` varchar(128) DEFAULT NULL COMMENT '业务主键',
+  `PATIENT_ID` varchar(128) DEFAULT NULL COMMENT '患者唯一标识',
+  `INHOS_TIMES` varchar(128) DEFAULT NULL COMMENT '就诊次数',
+  `ICU_REPORTNO` varchar(128) DEFAULT NULL COMMENT 'ICU记录单号',
+  `MONITOR_TYPE` varchar(128) DEFAULT NULL COMMENT '监测项目',
+  `MONITOR_VALUE` varchar(128) DEFAULT NULL COMMENT '监测值',
+  `MONITOR_UNIT` varchar(128) DEFAULT NULL COMMENT '监测单位',
+  `MONITOR_TIME` datetime DEFAULT NULL COMMENT '监测时间',
+  `ICU_NURSE_CODE` varchar(128) DEFAULT NULL COMMENT '记录人工号',
+  `ICU_NURSE_NAME` varchar(128) DEFAULT NULL COMMENT '记录人姓名',
+  `DATA_DTIME` datetime DEFAULT NULL COMMENT '数据产生时间',
+  `HOS_CODE` varchar(128) DEFAULT NULL COMMENT '医院编码',
+  `CREATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `UPDATE_TIME` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `CREATE_USER` varchar(128) DEFAULT NULL COMMENT '创建用户',
+  `UPDATE_USER` varchar(128) DEFAULT NULL COMMENT '更新用户',
+  PRIMARY KEY (`ID`) USING BTREE,
+  UNIQUE KEY `UK_BID` (`BID`) USING BTREE,
+  KEY `IDX_DATA_DTIME` (`DATA_DTIME`) USING BTREE,
+  KEY `IDX_PATIENT_ID` (`PATIENT_ID`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='ICU监测记录信息';
+
+-- ----------------------------
+-- Records of TRF_ICU_MONITOR_RECORD
+-- ----------------------------

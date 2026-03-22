@@ -1,0 +1,28 @@
+version: "3.4"
+services:
+  dp-worker:
+    image: 192.168.1.182:5000/dp_worker:dp_daemon 
+    command: nohup python /scheduler/daemon/auto_daemon.py
+    volumes: 
+      - type: volume
+        source: dp_worker_daemon
+        target: /scheduler/
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints: [node.hostname==node1]
+      resources:
+        limits:
+          cpus: '4'
+          memory: 12G
+      restart_policy:
+        condition: on-failure
+
+networks:
+  default:
+    external:
+      name: hs-networks
+volumes:
+  dp_worker_daemon:
+    external: true

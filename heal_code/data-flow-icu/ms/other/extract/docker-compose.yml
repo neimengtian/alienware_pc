@@ -1,0 +1,33 @@
+version: '3.4'
+services:
+  emr-service:
+    image: 172.31.219.30:5000/emr-service:0.0.1-20200110
+    environment:
+      LC_ALL: C.UTF-8
+      LANG: C.UTF-8
+    command: python3 extract_emr.py timer
+    volumes:
+      - type: volume
+        source: emr-service
+        target: /emr/
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any 
+        delay: 5s
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2048M
+      placement:
+        constraints:
+          - node.hostname == node2
+
+volumes:
+  emr-service:
+    external: true
+
+networks:
+  default:
+    external:
+      name: pbm-networks

@@ -1,0 +1,7 @@
+demo/kafka_data
+*.pyc
+*checkpoint*
+.pytest_cache/
+*.db
+*.out
+*.html
